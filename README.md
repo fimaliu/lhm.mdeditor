@@ -6,6 +6,10 @@
 
 **[下载最新版 v1.3.0（zip）](./release/lhm-mdeditor-v1.3.0.zip)** — 解压后按下方「安装」步骤加载即可使用。
 
+markdown 文件在 chrome 中查看编辑的效果界面：
+
+<img width="1146" height="758" alt="image" src="https://github.com/user-attachments/assets/f07b49a5-d170-4541-939c-eba9a2759b08" />
+
 ## 功能特性
 
 - **直接阅读**：在地址栏打开本地或在线的 `.md` / `.markdown` / `.mdown` 文件，自动将 Chrome 的纯文本展示替换为渲染视图
