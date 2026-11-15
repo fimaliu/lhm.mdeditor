@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown 阅读与编辑器",
+  "version": "1.2.0",
+  "description": "在 Chrome 中直接打开 .md 文件阅读（侧边目录 + 渲染视图），并支持在线编辑、实时预览同步、保存回原文件。",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Markdown 阅读与编辑器"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*.md",
+        "file:///*.md?*",
+        "file:///*.markdown",
+        "file:///*.markdown?*",
+        "file:///*.mdown",
+        "file:///*.mdown?*",
+        "http://*/*.md",
+        "http://*/*.md?*",
+        "https://*/*.md",
+        "https://*/*.md?*"
+      ],
+      "js": [
+        "lib/marked.min.js",
+        "lib/purify.min.js",
+        "viewer-core.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

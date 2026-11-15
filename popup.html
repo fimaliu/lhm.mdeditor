@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    width: 288px; margin: 0; padding: 14px;
+    font: 13px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    color: #24292f; background: #fff;
+  }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  button {
+    width: 100%; border: none; border-radius: 6px; background: #3566e5; color: #fff;
+    padding: 8px 0; font-size: 13px; cursor: pointer;
+  }
+  button:hover { background: #2b57c8; }
+  .tips { margin-top: 12px; color: #6a737d; font-size: 12px; line-height: 1.8; }
+  .tips p { margin: 0 0 6px; }
+  code { background: #f4f5f7; border-radius: 4px; padding: 0 4px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<h1>Markdown 阅读与编辑器</h1>
+<button id="open">打开 Markdown 文件…</button>
+<div class="tips">
+  <p>1. 在 <code>chrome://extensions</code> 打开本扩展的「允许访问文件网址」；</p>
+  <p>2. 之后在地址栏直接打开本地 <code>.md</code> 文件即可阅读；</p>
+  <p>3. 页面右上「编辑」进入编辑模式，实时预览，<code>Ctrl/⌘+S</code> 保存回原文件。</p>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
