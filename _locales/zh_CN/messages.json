@@ -1,0 +1,75 @@
+{
+  "appName": { "message": "Markdown 阅读与编辑器" },
+  "appDesc": { "message": "在 Chrome 中直接打开 .md 文件阅读（侧边目录 + 渲染视图），并支持在线编辑、实时预览同步、保存回原文件。" },
+  "popupOpen": { "message": "打开 Markdown 文件…" },
+  "popupTip1": { "message": "在 <code>chrome://extensions</code> 打开本扩展的「允许访问文件网址」；" },
+  "popupTip2": { "message": "之后在地址栏直接打开本地 <code>.md</code> 文件即可阅读；" },
+  "popupTip3": { "message": "页面右上「编辑」进入编辑模式，实时预览，<code>Ctrl/⌘+S</code> 保存回原文件。" },
+  "openFileTitle": { "message": "打开 Markdown 文件" },
+  "tocToggleTitle": { "message": "显示 / 隐藏目录" },
+  "searchTocTitle": { "message": "搜索目录" },
+  "searchPlaceholder": { "message": "搜索目录…" },
+  "tocShowTitle": { "message": "显示目录" },
+  "edit": { "message": "编辑" },
+  "exitEdit": { "message": "退出编辑" },
+  "save": { "message": "保存" },
+  "saveTitle": { "message": "保存（Ctrl/⌘+S）" },
+  "play": { "message": "播放" },
+  "playTitle": { "message": "演示模式：隐藏目录、全屏放大显示" },
+  "stopPlay": { "message": "停止播放" },
+  "untitled": { "message": "未命名.md" },
+  "emptyTitle": { "message": "打开 Markdown 文件" },
+  "emptyDesc": { "message": "点击按钮选择本地 .md 文件，或直接把 .md 文件拖拽到本页面。\n安装扩展并开启「允许访问文件网址」后，在地址栏打开 .md 文件也会直接进入本视图。" },
+  "emptyOpen": { "message": "选择 Markdown 文件" },
+  "metaStats": {
+    "message": "$chars$ 字符 · $lines$ 行",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● 未保存" },
+  "savedAt": {
+    "message": "已保存 $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "标题（点击循环切换层级）" },
+  "tbBold": { "message": "加粗" },
+  "tbItalic": { "message": "斜体" },
+  "tbStrike": { "message": "删除线" },
+  "tbQuote": { "message": "引用" },
+  "tbUl": { "message": "无序列表" },
+  "tbOl": { "message": "有序列表" },
+  "tbTask": { "message": "任务列表" },
+  "tbLink": { "message": "链接" },
+  "tbImage": { "message": "图片" },
+  "tbInlineCode": { "message": "行内代码" },
+  "tbCodeBlock": { "message": "代码块" },
+  "tbTable": { "message": "表格" },
+  "tbHr": { "message": "分隔线" },
+  "phBold": { "message": "加粗" },
+  "phItalic": { "message": "斜体" },
+  "phStrike": { "message": "删除线" },
+  "phLinkText": { "message": "链接文字" },
+  "tableTemplate": { "message": "\n| 列1 | 列2 | 列3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "toastSaved": {
+    "message": "已保存：$file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "首次保存请在系统对话框中选中原文件以授权写入，之后将直接保存" },
+  "toastSaveFailed": {
+    "message": "保存失败：$err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "无法写回原位置，已下载副本到下载目录" },
+  "toastNoPicker": { "message": "当前环境不支持文件选择 API" },
+  "toastOpenFailed": {
+    "message": "打开失败：$err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "已打开：$file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "Markdown 文件" }
+}

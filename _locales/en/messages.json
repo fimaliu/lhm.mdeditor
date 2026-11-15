@@ -1,0 +1,75 @@
+{
+  "appName": { "message": "Markdown Reader & Editor" },
+  "appDesc": { "message": "Open .md files directly in Chrome for reading (sidebar TOC + rendered view), with in-browser editing, live preview sync, and saving back to the original file." },
+  "popupOpen": { "message": "Open Markdown file…" },
+  "popupTip1": { "message": "Enable \"Allow access to file URLs\" for this extension in <code>chrome://extensions</code>;" },
+  "popupTip2": { "message": "Then open local <code>.md</code> files directly from the address bar to read them;" },
+  "popupTip3": { "message": "Click \"Edit\" at the top right for live-preview editing; <code>Ctrl/⌘+S</code> saves back to the original file." },
+  "openFileTitle": { "message": "Open Markdown file" },
+  "tocToggleTitle": { "message": "Show / hide table of contents" },
+  "searchTocTitle": { "message": "Search table of contents" },
+  "searchPlaceholder": { "message": "Search TOC…" },
+  "tocShowTitle": { "message": "Show table of contents" },
+  "edit": { "message": "Edit" },
+  "exitEdit": { "message": "Exit editing" },
+  "save": { "message": "Save" },
+  "saveTitle": { "message": "Save (Ctrl/⌘+S)" },
+  "play": { "message": "Play" },
+  "playTitle": { "message": "Presentation mode: hide the TOC and show a fullscreen zoomed view" },
+  "stopPlay": { "message": "Stop" },
+  "untitled": { "message": "untitled.md" },
+  "emptyTitle": { "message": "Open a Markdown file" },
+  "emptyDesc": { "message": "Click the button to choose a local .md file, or drag & drop a .md file onto this page.\nWith the extension installed and \"Allow access to file URLs\" enabled, opening a .md file from the address bar also lands in this view." },
+  "emptyOpen": { "message": "Choose Markdown file" },
+  "metaStats": {
+    "message": "$chars$ chars · $lines$ lines",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● Unsaved" },
+  "savedAt": {
+    "message": "Saved $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "Heading (click to cycle levels)" },
+  "tbBold": { "message": "Bold" },
+  "tbItalic": { "message": "Italic" },
+  "tbStrike": { "message": "Strikethrough" },
+  "tbQuote": { "message": "Blockquote" },
+  "tbUl": { "message": "Bulleted list" },
+  "tbOl": { "message": "Numbered list" },
+  "tbTask": { "message": "Task list" },
+  "tbLink": { "message": "Link" },
+  "tbImage": { "message": "Image" },
+  "tbInlineCode": { "message": "Inline code" },
+  "tbCodeBlock": { "message": "Code block" },
+  "tbTable": { "message": "Table" },
+  "tbHr": { "message": "Horizontal rule" },
+  "phBold": { "message": "bold" },
+  "phItalic": { "message": "italic" },
+  "phStrike": { "message": "strikethrough" },
+  "phLinkText": { "message": "link text" },
+  "tableTemplate": { "message": "\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "toastSaved": {
+    "message": "Saved: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "For the first save, select the original file in the system dialog to grant write access; later saves will write back directly" },
+  "toastSaveFailed": {
+    "message": "Save failed: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "Cannot write back to the original location; a copy has been downloaded" },
+  "toastNoPicker": { "message": "The file picker API is not supported in this environment" },
+  "toastOpenFailed": {
+    "message": "Open failed: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "Opened: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "Markdown files" }
+}

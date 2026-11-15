@@ -117,6 +117,17 @@
     stop: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></svg>'
   };
 
+  /* 按浏览器语言取界面文案（_locales）；chrome.i18n 不可用时回退为 key */
+  function t(key, subs) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.i18n) {
+        var msg = chrome.i18n.getMessage(key, subs);
+        if (msg) return msg;
+      }
+    } catch (e) { /* 扩展上下文失效时回退 */ }
+    return key;
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -165,15 +176,15 @@
     var tools = el('div', 'side-tools');
 
     var btnOpen = el('button', 'tool-btn');
-    btnOpen.title = '打开 Markdown 文件';
+    btnOpen.title = t('openFileTitle');
     btnOpen.innerHTML = ICONS.folder;
 
     var btnToc = el('button', 'tool-btn active');
-    btnToc.title = '显示 / 隐藏目录';
+    btnToc.title = t('tocToggleTitle');
     btnToc.innerHTML = ICONS.list;
 
     var btnSearch = el('button', 'tool-btn');
-    btnSearch.title = '搜索目录';
+    btnSearch.title = t('searchTocTitle');
     btnSearch.innerHTML = ICONS.search;
 
     tools.appendChild(btnOpen);
@@ -183,7 +194,7 @@
     var searchWrap = el('div', 'search-wrap');
     var searchInput = el('input');
     searchInput.type = 'text';
-    searchInput.placeholder = '搜索目录…';
+    searchInput.placeholder = t('searchPlaceholder');
     searchWrap.appendChild(searchInput);
 
     var docTitle = el('div', 'doc-title');
@@ -198,19 +209,19 @@
     var main = el('div', 'main');
     var topbar = el('header', 'topbar');
     var btnTocShow = el('button', 'tool-btn');
-    btnTocShow.title = '显示目录';
+    btnTocShow.title = t('tocShowTitle');
     btnTocShow.innerHTML = ICONS.list;
     btnTocShow.hidden = true;
     var crumb = el('div', 'crumb');
     var actions = el('div', 'actions');
     var meta = el('span', 'meta');
     var stateEl = el('span', 'state');
-    var btnEdit = el('button', 'btn', '编辑');
+    var btnEdit = el('button', 'btn', t('edit'));
     var btnPlay = el('button', 'btn');
-    btnPlay.title = '演示模式：隐藏目录、全屏放大显示';
-    btnPlay.innerHTML = ICONS.play + '<span>播放</span>';
-    var btnSave = el('button', 'btn primary', '保存');
-    btnSave.title = '保存（Ctrl/⌘+S）';
+    btnPlay.title = t('playTitle');
+    btnPlay.innerHTML = ICONS.play + '<span>' + t('play') + '</span>';
+    var btnSave = el('button', 'btn primary', t('save'));
+    btnSave.title = t('saveTitle');
     btnSave.hidden = true;
     actions.appendChild(meta);
     actions.appendChild(stateEl);
@@ -240,7 +251,7 @@
 
     var toast = el('div', 'toast');
     var playExit = el('button', 'play-exit');
-    playExit.innerHTML = ICONS.stop + '<span>停止播放</span>';
+    playExit.innerHTML = ICONS.stop + '<span>' + t('stopPlay') + '</span>';
     app.appendChild(sidebar);
     app.appendChild(main);
     app.appendChild(toast);
@@ -263,9 +274,9 @@
         preview.innerHTML = '';
         var empty = el('div', 'empty');
         empty.innerHTML = ICONS.file;
-        empty.appendChild(el('div', 'big', '打开 Markdown 文件'));
-        empty.appendChild(el('p', null, '点击按钮选择本地 .md 文件，或直接把 .md 文件拖拽到本页面。\n安装扩展并开启「允许访问文件网址」后，在地址栏打开 .md 文件也会直接进入本视图。'));
-        var openBtn = el('button', 'btn primary', '选择 Markdown 文件');
+        empty.appendChild(el('div', 'big', t('emptyTitle')));
+        empty.appendChild(el('p', null, t('emptyDesc')));
+        var openBtn = el('button', 'btn primary', t('emptyOpen'));
         openBtn.addEventListener('click', openFile);
         empty.appendChild(openBtn);
         preview.appendChild(empty);
@@ -375,14 +386,14 @@
     function updateMeta() {
       if (state.source == null) { meta.textContent = ''; return; }
       var text = state.editing ? editor.value : state.source;
-      meta.textContent = text.length + ' 字符 · ' + text.split('\n').length + ' 行';
+      meta.textContent = t('metaStats', [String(text.length), String(text.split('\n').length)]);
     }
     function updateState() {
       if (state.dirty) {
-        stateEl.textContent = '● 未保存';
+        stateEl.textContent = t('unsaved');
         stateEl.className = 'state dirty';
       } else if (state.source != null) {
-        stateEl.textContent = state.savedAt ? '已保存 ' + state.savedAt : '';
+        stateEl.textContent = state.savedAt ? t('savedAt', [state.savedAt]) : '';
         stateEl.className = 'state saved';
       } else {
         stateEl.textContent = '';
@@ -390,7 +401,7 @@
       }
     }
     function updateCrumb() {
-      crumb.textContent = state.fileName || '未命名.md';
+      crumb.textContent = state.fileName || t('untitled');
       btnEdit.disabled = state.source == null;
     }
 
@@ -437,7 +448,7 @@
       state.editing = on;
       workspace.classList.toggle('editing', on);
       btnSave.hidden = !on;
-      btnEdit.textContent = on ? '退出编辑' : '编辑';
+      btnEdit.textContent = on ? t('exitEdit') : t('edit');
       if (on) {
         editor.value = state.source;
         updateMeta();
@@ -511,7 +522,7 @@
     }
     function insertLinkOrImage(isImage) {
       var s = editor.selectionStart, e = editor.selectionEnd;
-      var sel = editor.value.slice(s, e) || (isImage ? 'alt' : '链接文字');
+      var sel = editor.value.slice(s, e) || (isImage ? 'alt' : t('phLinkText'));
       var ins = (isImage ? '![' : '[') + sel + '](https://)';
       editor.setRangeText(ins, s, e, 'end');
       var uStart = s + sel.length + (isImage ? 4 : 3);
@@ -531,22 +542,22 @@
     }
     function tbSep() { toolbar.appendChild(el('span', 'tb-sep')); }
 
-    tbBtn('标题（点击循环切换层级）', 'H', cycleHeading);
-    tbBtn('加粗', 'B', function () { surround('**', '**', '加粗'); }, 'font-weight:700;');
-    tbBtn('斜体', 'I', function () { surround('*', '*', '斜体'); }, 'font-style:italic;font-weight:500;');
-    tbBtn('删除线', 'S', function () { surround('~~', '~~', '删除线'); }, 'text-decoration:line-through;');
+    tbBtn(t('tbHeading'), 'H', cycleHeading);
+    tbBtn(t('tbBold'), 'B', function () { surround('**', '**', t('phBold')); }, 'font-weight:700;');
+    tbBtn(t('tbItalic'), 'I', function () { surround('*', '*', t('phItalic')); }, 'font-style:italic;font-weight:500;');
+    tbBtn(t('tbStrike'), 'S', function () { surround('~~', '~~', t('phStrike')); }, 'text-decoration:line-through;');
     tbSep();
-    tbBtn('引用', '&gt;', function () { togglePrefix('> '); });
-    tbBtn('无序列表', ICONS.ul, function () { togglePrefix('- '); });
-    tbBtn('有序列表', '1.', toggleOl);
-    tbBtn('任务列表', ICONS.task, function () { togglePrefix('- [ ] '); });
+    tbBtn(t('tbQuote'), '&gt;', function () { togglePrefix('> '); });
+    tbBtn(t('tbUl'), ICONS.ul, function () { togglePrefix('- '); });
+    tbBtn(t('tbOl'), '1.', toggleOl);
+    tbBtn(t('tbTask'), ICONS.task, function () { togglePrefix('- [ ] '); });
     tbSep();
-    tbBtn('链接', ICONS.link, function () { insertLinkOrImage(false); });
-    tbBtn('图片', ICONS.image, function () { insertLinkOrImage(true); });
-    tbBtn('行内代码', '&lt;/&gt;', function () { surround('`', '`', 'code'); }, 'font-size:10.5px;');
-    tbBtn('代码块', ICONS.codeblock, function () { surround('```\n', '\n```', 'code'); });
-    tbBtn('表格', ICONS.table, function () { insertBlock('\n| 列1 | 列2 | 列3 |\n| --- | --- | --- |\n|  |  |  |\n'); });
-    tbBtn('分隔线', ICONS.hr, function () { insertBlock('\n---\n'); });
+    tbBtn(t('tbLink'), ICONS.link, function () { insertLinkOrImage(false); });
+    tbBtn(t('tbImage'), ICONS.image, function () { insertLinkOrImage(true); });
+    tbBtn(t('tbInlineCode'), '&lt;/&gt;', function () { surround('`', '`', 'code'); }, 'font-size:10.5px;');
+    tbBtn(t('tbCodeBlock'), ICONS.codeblock, function () { surround('```\n', '\n```', 'code'); });
+    tbBtn(t('tbTable'), ICONS.table, function () { insertBlock(t('tableTemplate')); });
+    tbBtn(t('tbHr'), ICONS.hr, function () { insertBlock('\n---\n'); });
 
     /* ---- file io ---- */
     function ensurePerm(h) {
@@ -588,56 +599,56 @@
       var run = function () {
         if (state.handle) {
           return ensurePerm(state.handle).then(function (ok) {
-            if (ok) return writeHandle(state.handle, text).then(function () { finish('已保存：' + state.fileName); });
+            if (ok) return writeHandle(state.handle, text).then(function () { finish(t('toastSaved', [state.fileName])); });
             return pickAndWrite(text, finish);
           });
         }
-        showToast('首次保存请在系统对话框中选中原文件以授权写入，之后将直接保存');
+        showToast(t('toastFirstSave'));
         return pickAndWrite(text, finish);
       };
       run().catch(function (err) {
         if (err && err.name === 'AbortError') return;
-        showToast('保存失败：' + (err && err.message ? err.message : err));
+        showToast(t('toastSaveFailed', [String(err && err.message ? err.message : err)]));
       });
     }
 
     function pickAndWrite(text, finish) {
       if (!window.showSaveFilePicker) {
         downloadFallback(text);
-        finish('无法写回原位置，已下载副本到下载目录');
+        finish(t('toastDownloaded'));
         return Promise.resolve();
       }
       return window.showSaveFilePicker({
         suggestedName: state.fileName || 'untitled.md',
-        types: [{ description: 'Markdown 文件', accept: { 'text/markdown': ['.md', '.markdown'] } }]
+        types: [{ description: t('fileTypeDesc'), accept: { 'text/markdown': ['.md', '.markdown'] } }]
       }).then(function (h) {
         return writeHandle(h, text).then(function () {
           state.handle = h;
           if (h.name) { state.fileName = h.name; updateCrumb(); }
-          finish('已保存：' + state.fileName);
+          finish(t('toastSaved', [state.fileName]));
         });
       });
     }
 
     function openFile() {
       if (!window.showOpenFilePicker) {
-        showToast('当前环境不支持文件选择 API');
+        showToast(t('toastNoPicker'));
         return;
       }
       window.showOpenFilePicker({
         multiple: false,
-        types: [{ description: 'Markdown 文件', accept: { 'text/markdown': ['.md', '.markdown', '.mdown'], 'text/plain': ['.md', '.txt'] } }]
+        types: [{ description: t('fileTypeDesc'), accept: { 'text/markdown': ['.md', '.markdown', '.mdown'], 'text/plain': ['.md', '.txt'] } }]
       }).then(function (handles) {
         var h = handles[0];
         return h.getFile().then(function (f) {
           return f.text().then(function (text) {
             loadText(text, f.name, h);
-            showToast('已打开：' + f.name);
+            showToast(t('toastOpened', [f.name]));
           });
         });
       }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
-        showToast('打开失败：' + (err && err.message ? err.message : err));
+        showToast(t('toastOpenFailed', [String(err && err.message ? err.message : err)]));
       });
     }
 
@@ -715,7 +726,7 @@
       if (f && /\.(md|markdown|mdown)$/i.test(f.name)) {
         f.text().then(function (text) {
           loadText(text, f.name, null);
-          showToast('已打开：' + f.name);
+          showToast(t('toastOpened', [f.name]));
         });
       }
     });
