@@ -4,7 +4,7 @@ A Chrome extension (Manifest V3) that lets you open `.md` files directly in the 
 
 [中文](./README.md) | English
 
-**[Download latest v1.4.0 (zip)](./dist/lhm-mdeditor-v1.4.0.zip)** — unzip it and follow the Installation steps below.
+**[Download latest v1.4.1 (zip)](./dist/lhm-mdeditor-v1.4.1.zip)** — unzip it and follow the Installation steps below.
 
 ## Features
 
@@ -18,14 +18,14 @@ A Chrome extension (Manifest V3) that lets you open `.md` files directly in the 
 - **Drag & drop**: drop a `.md` file onto the page to open it
 - **Safe rendering**: parsed with marked (GFM) and sanitized by DOMPurify; the UI lives in a Shadow DOM so host page styles stay untouched
 - **Multilingual UI**: 8 languages — English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, ไทย — automatically following the browser language; all strings live in `_locales/`
-- **Permission onboarding**: after installation the extension's details page opens automatically to guide you through enabling "Allow access to file URLs"; the popup also detects when it is off and offers a one-click jump to the setting
+- **Permission onboarding**: the popup detects when "Allow access to file URLs" is off and offers a one-click jump to the extension's details page to enable it (no page is opened automatically at install time, as required by the Chrome Web Store automated install test)
 - **Fully local**: no build step, no network requests, no data collection
 
 ## Installation
 
 ### Option 1: Download the release package (recommended)
 
-1. Download [lhm-mdeditor-v1.4.0.zip](./dist/lhm-mdeditor-v1.4.0.zip) (in the `dist/` directory) and unzip it to any folder;
+1. Download [lhm-mdeditor-v1.4.1.zip](./dist/lhm-mdeditor-v1.4.1.zip) (in the `dist/` directory) and unzip it to any folder;
 2. Open `chrome://extensions` and enable "Developer mode" (top right);
 3. Click "Load unpacked" and select the unzipped folder;
 4. Click "Details" on the extension card and enable "Allow access to file URLs" (required for reading local files).
@@ -75,7 +75,7 @@ A Chrome extension (Manifest V3) that lets you open `.md` files directly in the 
 .
 ├── _locales/          # UI strings (en / zh_CN / zh_TW / ja / ko / de / fr / th)
 ├── manifest.json      # MV3 config: popup, background and content script injection rules
-├── background.js      # Service worker: guides enabling "Allow access to file URLs" after install
+├── background.js      # Service worker: records the "Allow access to file URLs" onboarding flag; the popup shows the prompt
 ├── content.js         # Intercepts plain-text .md pages and mounts the viewer
 ├── viewer-core.js     # Core UI (MDViewer.mount), shared by content script and standalone page
 ├── viewer.html        # Standalone viewer page (opened from the popup)
@@ -121,10 +121,12 @@ The script syncs the extension files from source into `dist/package/` (runtime f
 On macOS / Linux you can also use zip directly:
 
 ```bash
-zip -r dist/lhm-mdeditor-v1.4.0.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
+zip -r dist/lhm-mdeditor-v1.4.1.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
 ```
 
 Publishing to the Chrome Web Store: upload the zip as-is to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) (no need to unzip). All listing copy — short and detailed descriptions, permission justifications and privacy declarations — is ready to paste in [STORE_LISTING.md](./STORE_LISTING.md); for the first release you will also need to upload screenshots.
+
+> Note: an extension must not open `chrome://` pages automatically at install time (`onInstalled`), or the store's automated install test on Linux will fail (fixed in v1.4.1). Use `dist/build-zip.ps1` for packaging — avoid `Compress-Archive`, whose zip entries use backslash paths and also break installation on Linux.
 
 ## Privacy
 

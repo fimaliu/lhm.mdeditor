@@ -4,7 +4,7 @@
 
 中文 | [English](./README.en.md)
 
-**[下载最新版 v1.4.0（zip）](./dist/lhm-mdeditor-v1.4.0.zip)** — 解压后按下方「安装」步骤加载即可使用。
+**[下载最新版 v1.4.1（zip）](./dist/lhm-mdeditor-v1.4.1.zip)** — 解压后按下方「安装」步骤加载即可使用。
 
 markdown 文件在 chrome 中查看编辑的效果界面：
 
@@ -22,14 +22,14 @@ markdown 文件在 chrome 中查看编辑的效果界面：
 - **拖拽打开**：将 `.md` 文件直接拖入页面即可打开
 - **安全渲染**：marked（GFM）解析后经 DOMPurify 消毒；UI 挂载在 Shadow DOM 中，不污染宿主页面样式
 - **多语言界面**：支持简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、ไทย 共 8 种语言，自动跟随浏览器语言，文案集中在 `_locales/` 维护
-- **权限引导**：安装后自动打开扩展详情页引导开启「允许访问文件网址」；弹窗检测到未开启时显示提示并可一键跳转设置
+- **权限引导**：弹窗检测到未开启「允许访问文件网址」时显示提示，可一键跳转扩展详情页开启（安装时不再自动打开页面，以符合 Chrome 商店自动安装测试要求）
 - **纯本地运行**：无构建步骤、无网络请求、不收集任何数据
 
 ## 安装
 
 ### 方式一：下载发行包（推荐）
 
-1. 下载 [lhm-mdeditor-v1.4.0.zip](./dist/lhm-mdeditor-v1.4.0.zip)（位于 `dist/` 目录），解压到任意文件夹；
+1. 下载 [lhm-mdeditor-v1.4.1.zip](./dist/lhm-mdeditor-v1.4.1.zip)（位于 `dist/` 目录），解压到任意文件夹；
 2. 打开 `chrome://extensions`，开启右上角「开发者模式」；
 3. 点击「加载已解压的扩展程序」，选择刚才解压出的文件夹；
 4. 在扩展卡片上点击「详细信息」，开启「允许访问文件网址」（阅读本地文件必需）。
@@ -79,7 +79,7 @@ markdown 文件在 chrome 中查看编辑的效果界面：
 .
 ├── _locales/          # 界面文案（en / zh_CN / zh_TW / ja / ko / de / fr / th）
 ├── manifest.json      # MV3 配置：popup、background 与 content script 注入规则
-├── background.js      # Service Worker：安装后引导开启「允许访问文件网址」
+├── background.js      # Service Worker：记录「允许访问文件网址」引导标记，由 popup 展示提示
 ├── content.js         # 拦截纯文本展示的 .md 页面，挂载阅读/编辑视图
 ├── viewer-core.js     # 核心 UI（MDViewer.mount），content script 与独立页面共用
 ├── viewer.html        # 独立查看器页面（由 popup 打开）
@@ -125,10 +125,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File dist\build-zip.ps1
 macOS / Linux 下也可直接用 zip：
 
 ```bash
-zip -r dist/lhm-mdeditor-v1.4.0.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
+zip -r dist/lhm-mdeditor-v1.4.1.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
 ```
 
 发布到 Chrome 应用商店：将该 zip 直接上传至 [Chrome Web Store 开发者控制台](https://chrome.google.com/webstore/devconsole)（无需解压）。商店简介、详细说明、权限用途与隐私声明等上架文案已整理在 [STORE_LISTING.md](./STORE_LISTING.md)，可直接复制粘贴；首次发布还需上传截图。
+
+> 注意：扩展不可在安装时（`onInstalled`）自动打开 `chrome://` 页面，否则会导致商店在 Linux 上的自动安装测试失败（v1.4.1 已修复）；打包请使用 `dist/build-zip.ps1`，勿用 `Compress-Archive`（其 zip 内部路径为反斜杠，同样会导致 Linux 安装失败）。
 
 ## 隐私
 
