@@ -1,6 +1,6 @@
 {
   "appName": { "message": "Lecteur et éditeur Markdown" },
-  "appDesc": { "message": "Ouvrez les fichiers .md directement dans Chrome (sommaire latéral + rendu), avec édition intégrée, aperçu en direct et enregistrement dans le fichier d'origine." },
+  "appDesc": { "message": "Ouvrez les fichiers .md dans Chrome (sommaire latéral + rendu), édition avec aperçu en direct et enregistrement dans le fichier." },
   "popupOpen": { "message": "Ouvrir un fichier Markdown…" },
   "popupFileWarn": { "message": "« Autoriser l'accès aux URL de fichier » est désactivé : les fichiers .md locaux ne seront pas affichés automatiquement. Cliquez ci-dessous, activez l'option sur la page de détails de l'extension, puis rouvrez le fichier." },
   "popupGoSettings": { "message": "Activer" },

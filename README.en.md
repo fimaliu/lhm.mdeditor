@@ -87,7 +87,8 @@ A Chrome extension (Manifest V3) that lets you open `.md` files directly in the 
 │   ├── marked.min.js  # Markdown parser (GFM)
 │   ├── purify.min.js  # DOMPurify HTML sanitizer
 │   └── mermaid.min.js # Mermaid diagram renderer
-└── dist/              # Release packages (lhm-mdeditor-v<version>.zip)
+├── STORE_LISTING.md   # Chrome Web Store listing kit (descriptions, permission & privacy declarations)
+└── dist/              # Release packages (lhm-mdeditor-v<version>.zip) and build-zip.ps1 packaging script
 ```
 
 ## How it works
@@ -109,12 +110,22 @@ No build step and no dependencies to install (marked, DOMPurify and mermaid are 
 
 UI strings are loaded from `_locales/` via `chrome.i18n` (default locale: `en`); adding a language only requires a new `_locales/<locale>/messages.json` directory.
 
-Packaging a release: bump `version` in `manifest.json`, then zip the extension files into `dist/` with the version in the file name (`manifest.json` must sit at the root of the zip):
+Packaging a release: bump `version` in `manifest.json`, then run the packaging script on Windows (PowerShell):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File dist\build-zip.ps1
+```
+
+The script syncs the extension files from source into `dist/package/` (runtime files only — README, icon sources etc. are excluded) and produces `dist/lhm-mdeditor-v<version>.zip`: `manifest.json` sits at the root of the zip and entry paths use forward slashes, as required by the Chrome Web Store.
+
+On macOS / Linux you can also use zip directly:
 
 ```bash
 zip -r dist/lhm-mdeditor-v1.4.0.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
 ```
 
-On Windows (PowerShell), copy the files above into a temporary folder first, then run `Compress-Archive -Path <temp>\* -DestinationPath dist\lhm-mdeditor-v1.4.0.zip`.
+Publishing to the Chrome Web Store: upload the zip as-is to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) (no need to unzip). All listing copy — short and detailed descriptions, permission justifications and privacy declarations — is ready to paste in [STORE_LISTING.md](./STORE_LISTING.md); for the first release you will also need to upload screenshots.
 
-Publishing to the Chrome Web Store: upload the zip as-is to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) (no need to unzip); for the first release you will also need to fill in the store listing, the privacy declaration (this extension collects no data) and upload screenshots.
+## Privacy
+
+This extension does not collect, store, transmit or sell any user data: all Markdown parsing, rendering and editing happen locally in the browser, with no network requests and no analytics. File reads/writes occur only through the File System Access API after the user explicitly picks a file in the system dialog. The only value kept in `chrome.storage.local` is a boolean onboarding flag (whether "Allow access to file URLs" has been enabled). All third-party libraries are bundled in the package; no remote code is used.

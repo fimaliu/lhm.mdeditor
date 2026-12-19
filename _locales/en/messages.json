@@ -1,6 +1,6 @@
 {
   "appName": { "message": "Markdown Reader & Editor" },
-  "appDesc": { "message": "Open .md files directly in Chrome for reading (sidebar TOC + rendered view), with in-browser editing, live preview sync, and saving back to the original file." },
+  "appDesc": { "message": "Open .md files in Chrome with sidebar TOC and rendered view. Edit in-browser with live preview and save back to the original file." },
   "popupOpen": { "message": "Open Markdown file…" },
   "popupFileWarn": { "message": "\"Allow access to file URLs\" is disabled, so local .md files won't be rendered automatically. Click below and enable the switch on the extension's details page, then reopen the file." },
   "popupGoSettings": { "message": "Enable it" },

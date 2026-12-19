@@ -3,3 +3,5 @@
 
 # 打包构建产物
 release/
+dist/package/
+dist/.stage/

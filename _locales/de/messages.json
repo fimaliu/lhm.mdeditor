@@ -1,6 +1,6 @@
 {
   "appName": { "message": "Markdown-Reader & -Editor" },
-  "appDesc": { "message": ".md-Dateien direkt in Chrome lesen (Seitenleisten-Inhaltsverzeichnis + gerenderte Ansicht), mit Bearbeitung im Browser, Live-Vorschau und Speichern in die Originaldatei." },
+  "appDesc": { "message": ".md-Dateien in Chrome lesen (Inhaltsverzeichnis + gerenderte Ansicht), im Browser bearbeiten mit Live-Vorschau und speichern." },
   "popupOpen": { "message": "Markdown-Datei öffnen…" },
   "popupFileWarn": { "message": "„Zugriff auf Datei-URLs zulassen“ ist deaktiviert, daher werden lokale .md-Dateien nicht automatisch gerendert. Klicken Sie unten, aktivieren Sie den Schalter auf der Detailseite der Erweiterung und öffnen Sie die Datei erneut." },
   "popupGoSettings": { "message": "Aktivieren" },

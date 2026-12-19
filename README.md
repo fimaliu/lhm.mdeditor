@@ -91,7 +91,8 @@ markdown 文件在 chrome 中查看编辑的效果界面：
 │   ├── marked.min.js  # Markdown 解析器（GFM）
 │   ├── purify.min.js  # DOMPurify HTML 消毒
 │   └── mermaid.min.js # Mermaid 图表渲染
-└── dist/              # 发行包（lhm-mdeditor-v<版本号>.zip）
+├── STORE_LISTING.md   # Chrome 商店上架资料（简介 / 详细说明 / 权限与隐私声明）
+└── dist/              # 发行包（lhm-mdeditor-v<版本号>.zip）与打包脚本 build-zip.ps1
 ```
 
 ## 工作原理
@@ -113,12 +114,22 @@ markdown 文件在 chrome 中查看编辑的效果界面：
 
 界面文案通过 `chrome.i18n` 从 `_locales/` 读取，默认语言为 `en`；新增语言只需添加对应的 `_locales/<locale>/messages.json` 目录。
 
-打包发行：更新 `manifest.json` 中的 `version` 后，将扩展文件压缩为带版本号的 zip 放入 `dist/`（zip 根目录须直接包含 `manifest.json`）：
+打包发行：更新 `manifest.json` 中的 `version` 后，在 Windows（PowerShell）下运行打包脚本：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File dist\build-zip.ps1
+```
+
+脚本会自动从源码同步扩展文件到 `dist/package/`（仅含运行所需文件，排除 README、图标源文件等），并生成 `dist/lhm-mdeditor-v<版本号>.zip`：zip 根目录直接包含 `manifest.json`，内部路径使用正斜杠，符合 Chrome 商店上传要求。
+
+macOS / Linux 下也可直接用 zip：
 
 ```bash
 zip -r dist/lhm-mdeditor-v1.4.0.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
 ```
 
-Windows（PowerShell）下可先将上述文件复制到临时目录，再执行 `Compress-Archive -Path <临时目录>\* -DestinationPath dist\lhm-mdeditor-v1.4.0.zip`。
+发布到 Chrome 应用商店：将该 zip 直接上传至 [Chrome Web Store 开发者控制台](https://chrome.google.com/webstore/devconsole)（无需解压）。商店简介、详细说明、权限用途与隐私声明等上架文案已整理在 [STORE_LISTING.md](./STORE_LISTING.md)，可直接复制粘贴；首次发布还需上传截图。
 
-发布到 Chrome 应用商店：将该 zip 直接上传至 [Chrome Web Store 开发者控制台](https://chrome.google.com/webstore/devconsole)（无需解压），首次发布需填写商店信息、隐私声明（本扩展不收集任何数据）并上传截图。
+## 隐私
+
+本扩展不收集、存储、传输或出售任何用户数据：Markdown 的解析、渲染与编辑全部在浏览器本地完成，无网络请求、无统计埋点；文件读写仅在用户通过系统对话框明确选择文件后经 File System Access API 进行；`chrome.storage.local` 中仅保存一个布尔型引导标记（是否已开启「允许访问文件网址」）。所有第三方库均内置于扩展包，不使用远程代码。
