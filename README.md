@@ -131,6 +131,8 @@ zip -r dist/lhm-mdeditor-v1.4.1.zip manifest.json background.js content.js viewe
 发布到 Chrome 应用商店：将该 zip 直接上传至 [Chrome Web Store 开发者控制台](https://chrome.google.com/webstore/devconsole)（无需解压）。商店简介、详细说明、权限用途与隐私声明等上架文案已整理在 [STORE_LISTING.md](./STORE_LISTING.md)，可直接复制粘贴；首次发布还需上传截图。
 
 > 注意：扩展不可在安装时（`onInstalled`）自动打开 `chrome://` 页面，否则会导致商店在 Linux 上的自动安装测试失败（v1.4.1 已修复）；打包请使用 `dist/build-zip.ps1`，勿用 `Compress-Archive`（其 zip 内部路径为反斜杠，同样会导致 Linux 安装失败）。
+>
+> 另：mermaid 10.9.3 官方产物内含 1 个裸 U+FFFF 码点（Unicode 非字符），Chromium 会拒绝加载并报 “It isn't UTF-8 encoded”（v1.4.1 已将其替换为等价转义序列 `\uFFFF` 修复）；升级或引入 `lib/` 第三方库后建议扫描非字符码点（U+FDD0–FDEF、各平面 xFFFE/xFFFF），避免 content script 注入失败。
 
 ## 隐私
 

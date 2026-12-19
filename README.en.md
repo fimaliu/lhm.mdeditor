@@ -127,6 +127,8 @@ zip -r dist/lhm-mdeditor-v1.4.1.zip manifest.json background.js content.js viewe
 Publishing to the Chrome Web Store: upload the zip as-is to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) (no need to unzip). All listing copy — short and detailed descriptions, permission justifications and privacy declarations — is ready to paste in [STORE_LISTING.md](./STORE_LISTING.md); for the first release you will also need to upload screenshots.
 
 > Note: an extension must not open `chrome://` pages automatically at install time (`onInstalled`), or the store's automated install test on Linux will fail (fixed in v1.4.1). Use `dist/build-zip.ps1` for packaging — avoid `Compress-Archive`, whose zip entries use backslash paths and also break installation on Linux.
+>
+> Also: the official mermaid 10.9.3 bundle contains one raw U+FFFF code point (a Unicode noncharacter), which Chromium rejects with a misleading "It isn't UTF-8 encoded" error (fixed in v1.4.1 by replacing it with the equivalent escape sequence `\uFFFF`). After upgrading or adding any third-party library under `lib/`, scan for noncharacters (U+FDD0–FDEF and xFFFE/xFFFF in every plane) to avoid content script injection failures.
 
 ## Privacy
 
