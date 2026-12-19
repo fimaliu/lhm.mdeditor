@@ -1,0 +1,79 @@
+{
+  "appName": { "message": "โปรแกรมอ่านและแก้ไข Markdown" },
+  "appDesc": { "message": "เปิดไฟล์ .md ใน Chrome ได้โดยตรงเพื่ออ่าน (สารบัญด้านข้าง + มุมมองเรนเดอร์) พร้อมแก้ไขในเบราว์เซอร์ ตัวอย่างแบบเรียลไทม์ และบันทึกกลับไฟล์เดิม" },
+  "popupOpen": { "message": "เปิดไฟล์ Markdown…" },
+  "popupFileWarn": { "message": "ปิดใช้งาน \"อนุญาตให้เข้าถึง URL ของไฟล์\" อยู่ ไฟล์ .md ในเครื่องจึงไม่ถูกเรนเดอร์อัตโนมัติ คลิกปุ่มด้านล่างแล้วเปิดสวิตช์ในหน้ารายละเอียดของส่วนขยาย จากนั้นเปิดไฟล์ใหม่" },
+  "popupGoSettings": { "message": "ไปเปิดใช้งาน" },
+  "popupTip1": { "message": "เปิด \"อนุญาตให้เข้าถึง URL ของไฟล์\" ของส่วนขยายนี้ใน <code>chrome://extensions</code>;" },
+  "popupTip2": { "message": "จากนั้นเปิดไฟล์ <code>.md</code> ในเครื่องจากแถบที่อยู่เพื่ออ่านได้โดยตรง;" },
+  "popupTip3": { "message": "คลิก \"แก้ไข\" ที่มุมขวาบนเพื่อเข้าสู่โหมดแก้ไขพร้อมตัวอย่างเรียลไทม์; <code>Ctrl/⌘+S</code> บันทึกลงไฟล์เดิม" },
+  "openFileTitle": { "message": "เปิดไฟล์ Markdown" },
+  "tocToggleTitle": { "message": "แสดง / ซ่อนสารบัญ" },
+  "searchTocTitle": { "message": "ค้นหาสารบัญ" },
+  "searchPlaceholder": { "message": "ค้นหาสารบัญ…" },
+  "tocShowTitle": { "message": "แสดงสารบัญ" },
+  "edit": { "message": "แก้ไข" },
+  "exitEdit": { "message": "ออกจากโหมดแก้ไข" },
+  "save": { "message": "บันทึก" },
+  "saveTitle": { "message": "บันทึก (Ctrl/⌘+S)" },
+  "play": { "message": "เล่น" },
+  "playTitle": { "message": "โหมดนำเสนอ: ซ่อนสารบัญและแสดงแบบซูมเต็มหน้าจอ" },
+  "stopPlay": { "message": "หยุด" },
+  "untitled": { "message": "ไม่มีชื่อ.md" },
+  "emptyTitle": { "message": "เปิดไฟล์ Markdown" },
+  "emptyDesc": { "message": "คลิกปุ่มเพื่อเลือกไฟล์ .md ในเครื่อง หรือลากไฟล์ .md มาวางบนหน้านี้\nเมื่อติดตั้งส่วนขยายและเปิด \"อนุญาตให้เข้าถึง URL ของไฟล์\" แล้ว การเปิดไฟล์ .md จากแถบที่อยู่ก็จะเข้าสู่มุมมองนี้เช่นกัน" },
+  "emptyOpen": { "message": "เลือกไฟล์ Markdown" },
+  "metaStats": {
+    "message": "$chars$ ตัวอักษร · $lines$ บรรทัด",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● ยังไม่บันทึก" },
+  "savedAt": {
+    "message": "บันทึกแล้ว $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "หัวข้อ (คลิกเพื่อวนระดับ)" },
+  "tbBold": { "message": "ตัวหนา" },
+  "tbItalic": { "message": "ตัวเอียง" },
+  "tbStrike": { "message": "ขีดฆ่า" },
+  "tbQuote": { "message": "ข้อความอ้างอิง" },
+  "tbUl": { "message": "รายการสัญลักษณ์หัวข้อย่อย" },
+  "tbOl": { "message": "รายการลำดับเลข" },
+  "tbTask": { "message": "รายการงาน" },
+  "tbLink": { "message": "ลิงก์" },
+  "tbImage": { "message": "รูปภาพ" },
+  "tbInlineCode": { "message": "โค้ดในบรรทัด" },
+  "tbCodeBlock": { "message": "บล็อกโค้ด" },
+  "tbMermaid": { "message": "แผนภาพ Mermaid" },
+  "tbTable": { "message": "ตาราง" },
+  "tbHr": { "message": "เส้นคั่น" },
+  "phBold": { "message": "ตัวหนา" },
+  "phItalic": { "message": "ตัวเอียง" },
+  "phStrike": { "message": "ขีดฆ่า" },
+  "phLinkText": { "message": "ข้อความลิงก์" },
+  "tableTemplate": { "message": "\n| คอลัมน์ 1 | คอลัมน์ 2 | คอลัมน์ 3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[เริ่ม] --> B{เงื่อนไข}\n  B -- ใช่ --> C[จบ]\n  B -- ไม่ใช่ --> A\n```\n" },
+  "toastSaved": {
+    "message": "บันทึกแล้ว: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "การบันทึกครั้งแรก โปรดเลือกไฟล์เดิมในกล่องโต้ตอบของระบบเพื่ออนุญาตการเขียน หลังจากนั้นจะบันทึกได้โดยตรง" },
+  "toastSaveFailed": {
+    "message": "บันทึกล้มเหลว: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "ไม่สามารถเขียนกลับตำแหน่งเดิมได้ ได้ดาวน์โหลดสำเนาไว้แล้ว" },
+  "toastNoPicker": { "message": "สภาพแวดล้อมนี้ไม่รองรับ API เลือกไฟล์" },
+  "toastOpenFailed": {
+    "message": "เปิดล้มเหลว: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "เปิดแล้ว: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "ไฟล์ Markdown" }
+}

@@ -1,0 +1,79 @@
+{
+  "appName": { "message": "Lecteur et éditeur Markdown" },
+  "appDesc": { "message": "Ouvrez les fichiers .md directement dans Chrome (sommaire latéral + rendu), avec édition intégrée, aperçu en direct et enregistrement dans le fichier d'origine." },
+  "popupOpen": { "message": "Ouvrir un fichier Markdown…" },
+  "popupFileWarn": { "message": "« Autoriser l'accès aux URL de fichier » est désactivé : les fichiers .md locaux ne seront pas affichés automatiquement. Cliquez ci-dessous, activez l'option sur la page de détails de l'extension, puis rouvrez le fichier." },
+  "popupGoSettings": { "message": "Activer" },
+  "popupTip1": { "message": "Activez « Autoriser l'accès aux URL de fichier » pour cette extension dans <code>chrome://extensions</code> ;" },
+  "popupTip2": { "message": "Ouvrez ensuite les fichiers <code>.md</code> locaux directement depuis la barre d'adresse pour les lire ;" },
+  "popupTip3": { "message": "Cliquez sur « Modifier » en haut à droite pour l'édition avec aperçu en direct ; <code>Ctrl/⌘+S</code> enregistre dans le fichier d'origine." },
+  "openFileTitle": { "message": "Ouvrir un fichier Markdown" },
+  "tocToggleTitle": { "message": "Afficher / masquer le sommaire" },
+  "searchTocTitle": { "message": "Rechercher dans le sommaire" },
+  "searchPlaceholder": { "message": "Rechercher dans le sommaire…" },
+  "tocShowTitle": { "message": "Afficher le sommaire" },
+  "edit": { "message": "Modifier" },
+  "exitEdit": { "message": "Quitter l'édition" },
+  "save": { "message": "Enregistrer" },
+  "saveTitle": { "message": "Enregistrer (Ctrl/⌘+S)" },
+  "play": { "message": "Lire" },
+  "playTitle": { "message": "Mode présentation : masque le sommaire et affiche en plein écran zoomé" },
+  "stopPlay": { "message": "Arrêter" },
+  "untitled": { "message": "sans-titre.md" },
+  "emptyTitle": { "message": "Ouvrir un fichier Markdown" },
+  "emptyDesc": { "message": "Cliquez sur le bouton pour choisir un fichier .md local, ou glissez-déposez un fichier .md sur cette page.\nAvec l'extension installée et « Autoriser l'accès aux URL de fichier » activé, ouvrir un fichier .md depuis la barre d'adresse affiche aussi cette vue." },
+  "emptyOpen": { "message": "Choisir un fichier Markdown" },
+  "metaStats": {
+    "message": "$chars$ caractères · $lines$ lignes",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● Non enregistré" },
+  "savedAt": {
+    "message": "Enregistré à $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "Titre (cliquer pour changer de niveau)" },
+  "tbBold": { "message": "Gras" },
+  "tbItalic": { "message": "Italique" },
+  "tbStrike": { "message": "Barré" },
+  "tbQuote": { "message": "Citation" },
+  "tbUl": { "message": "Liste à puces" },
+  "tbOl": { "message": "Liste numérotée" },
+  "tbTask": { "message": "Liste de tâches" },
+  "tbLink": { "message": "Lien" },
+  "tbImage": { "message": "Image" },
+  "tbInlineCode": { "message": "Code en ligne" },
+  "tbCodeBlock": { "message": "Bloc de code" },
+  "tbMermaid": { "message": "Diagramme Mermaid" },
+  "tbTable": { "message": "Tableau" },
+  "tbHr": { "message": "Ligne horizontale" },
+  "phBold": { "message": "gras" },
+  "phItalic": { "message": "italique" },
+  "phStrike": { "message": "barré" },
+  "phLinkText": { "message": "texte du lien" },
+  "tableTemplate": { "message": "\n| Colonne 1 | Colonne 2 | Colonne 3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[Début] --> B{Condition}\n  B -- Oui --> C[Fin]\n  B -- Non --> A\n```\n" },
+  "toastSaved": {
+    "message": "Enregistré : $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "Lors du premier enregistrement, sélectionnez le fichier d'origine dans la boîte de dialogue système pour autoriser l'écriture ; les enregistrements suivants seront directs" },
+  "toastSaveFailed": {
+    "message": "Échec de l'enregistrement : $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "Impossible d'écrire à l'emplacement d'origine ; une copie a été téléchargée" },
+  "toastNoPicker": { "message": "L'API de sélection de fichiers n'est pas prise en charge dans cet environnement" },
+  "toastOpenFailed": {
+    "message": "Échec de l'ouverture : $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "Ouvert : $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "Fichiers Markdown" }
+}

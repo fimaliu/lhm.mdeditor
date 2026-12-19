@@ -4,26 +4,28 @@ A Chrome extension (Manifest V3) that lets you open `.md` files directly in the 
 
 [中文](./README.md) | English
 
-**[Download latest v1.3.0 (zip)](./release/lhm-mdeditor-v1.3.0.zip)** — unzip it and follow the Installation steps below.
+**[Download latest v1.4.0 (zip)](./dist/lhm-mdeditor-v1.4.0.zip)** — unzip it and follow the Installation steps below.
 
 ## Features
 
 - **Instant reading**: open local or online `.md` / `.markdown` / `.mdown` files from the address bar; Chrome's plain-text display is automatically replaced with a rendered view
 - **Sidebar TOC**: auto-generated from headings, collapsible, keyword-searchable, with scroll-synced highlighting of the current section
 - **In-browser editing**: split-pane editor + live preview (120ms debounce), with proportional scroll sync between editor and preview
-- **Markdown toolbar**: heading level cycling, bold / italic / strikethrough, blockquote, unordered / ordered / task lists, link, image, inline code, code block, table, horizontal rule
+- **Markdown toolbar**: heading level cycling, bold / italic / strikethrough, blockquote, unordered / ordered / task lists, link, image, inline code, code block, Mermaid diagram, table, horizontal rule
+- **Mermaid diagrams**: ` ```mermaid ` code blocks are rendered as flowcharts / sequence diagrams etc. (mermaid bundled locally, live re-rendering while editing, invalid syntax falls back to the original code block)
 - **Save back to the original file**: powered by the File System Access API, `Ctrl/⌘+S` writes straight back to the source file; falls back to downloading a copy when unsupported
 - **Presentation mode**: fullscreen zoomed view with sidebar and toolbar hidden, plus a red laser-pointer cursor — great for screen sharing
 - **Drag & drop**: drop a `.md` file onto the page to open it
 - **Safe rendering**: parsed with marked (GFM) and sanitized by DOMPurify; the UI lives in a Shadow DOM so host page styles stay untouched
-- **Bilingual UI**: Chinese & English, automatically following the browser language; all strings live in `_locales/`
+- **Multilingual UI**: 8 languages — English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, ไทย — automatically following the browser language; all strings live in `_locales/`
+- **Permission onboarding**: after installation the extension's details page opens automatically to guide you through enabling "Allow access to file URLs"; the popup also detects when it is off and offers a one-click jump to the setting
 - **Fully local**: no build step, no network requests, no data collection
 
 ## Installation
 
 ### Option 1: Download the release package (recommended)
 
-1. Download [lhm-mdeditor-v1.3.0.zip](./release/lhm-mdeditor-v1.3.0.zip) (in the `release/` directory) and unzip it to any folder;
+1. Download [lhm-mdeditor-v1.4.0.zip](./dist/lhm-mdeditor-v1.4.0.zip) (in the `dist/` directory) and unzip it to any folder;
 2. Open `chrome://extensions` and enable "Developer mode" (top right);
 3. Click "Load unpacked" and select the unzipped folder;
 4. Click "Details" on the extension card and enable "Allow access to file URLs" (required for reading local files).
@@ -71,20 +73,21 @@ A Chrome extension (Manifest V3) that lets you open `.md` files directly in the 
 
 ```
 .
-├── _locales/
-│   ├── en/messages.json      # English strings
-│   └── zh_CN/messages.json   # Chinese strings
-├── manifest.json      # MV3 config: popup and content script injection rules
+├── _locales/          # UI strings (en / zh_CN / zh_TW / ja / ko / de / fr / th)
+├── manifest.json      # MV3 config: popup, background and content script injection rules
+├── background.js      # Service worker: guides enabling "Allow access to file URLs" after install
 ├── content.js         # Intercepts plain-text .md pages and mounts the viewer
 ├── viewer-core.js     # Core UI (MDViewer.mount), shared by content script and standalone page
 ├── viewer.html        # Standalone viewer page (opened from the popup)
 ├── viewer.js          # Standalone viewer entry point
 ├── popup.html         # Extension icon popup
-├── popup.js           # Popup logic: opens the standalone viewer
+├── popup.js           # Popup logic: opens the standalone viewer, checks file-access permission
+├── icons/             # Extension icons (16 / 48 / 128)
 ├── lib/
 │   ├── marked.min.js  # Markdown parser (GFM)
-│   └── purify.min.js  # DOMPurify HTML sanitizer
-└── release/           # Release packages (lhm-mdeditor-v<version>.zip)
+│   ├── purify.min.js  # DOMPurify HTML sanitizer
+│   └── mermaid.min.js # Mermaid diagram renderer
+└── dist/              # Release packages (lhm-mdeditor-v<version>.zip)
 ```
 
 ## How it works
@@ -102,12 +105,16 @@ A Chrome extension (Manifest V3) that lets you open `.md` files directly in the 
 
 ## Development
 
-No build step and no dependencies to install (marked and DOMPurify are bundled in `lib/`). After making changes, click "Reload" on the extension card in `chrome://extensions` to apply them.
+No build step and no dependencies to install (marked, DOMPurify and mermaid are bundled in `lib/`). After making changes, click "Reload" on the extension card in `chrome://extensions` to apply them.
 
-UI strings are loaded from `_locales/` via `chrome.i18n` (default locale: `zh_CN`); adding a language only requires a new `_locales/<locale>/messages.json` directory.
+UI strings are loaded from `_locales/` via `chrome.i18n` (default locale: `en`); adding a language only requires a new `_locales/<locale>/messages.json` directory.
 
-Packaging a release: bump `version` in `manifest.json`, then zip the extension files into `release/` with the version in the file name:
+Packaging a release: bump `version` in `manifest.json`, then zip the extension files into `dist/` with the version in the file name (`manifest.json` must sit at the root of the zip):
 
 ```bash
-zip -r release/lhm-mdeditor-v1.3.0.zip manifest.json content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales -x "*.DS_Store"
+zip -r dist/lhm-mdeditor-v1.4.0.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
 ```
+
+On Windows (PowerShell), copy the files above into a temporary folder first, then run `Compress-Archive -Path <temp>\* -DestinationPath dist\lhm-mdeditor-v1.4.0.zip`.
+
+Publishing to the Chrome Web Store: upload the zip as-is to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) (no need to unzip); for the first release you will also need to fill in the store listing, the privacy declaration (this extension collects no data) and upload screenshots.

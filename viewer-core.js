@@ -78,6 +78,8 @@
     '.md-body th,.md-body td{border:1px solid #d8dce1;padding:6px 12px;}',
     '.md-body th{background:#f6f8fa;font-weight:600;}',
     '.md-body img{max-width:100%;}',
+    '.mermaid-box{margin:0 0 16px;padding:14px 16px;border:1px solid #eceef1;border-radius:8px;background:#fff;overflow:auto;text-align:center;}',
+    '.mermaid-box svg{max-width:100%;height:auto;}',
     '.md-body a{color:#3566e5;text-decoration:none;}',
     '.md-body a:hover{text-decoration:underline;}',
     '.md-body strong{font-weight:600;color:#111417;}',
@@ -111,6 +113,7 @@
     link: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6.4 9.6l3.2-3.2"/><path d="M7.6 5.4l1.6-1.6a2.7 2.7 0 0 1 3.8 3.8l-1.6 1.6"/><path d="M8.4 10.6l-1.6 1.6a2.7 2.7 0 0 1-3.8-3.8l1.6-1.6"/></svg>',
     image: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/><circle cx="5.7" cy="6.5" r="1"/><path d="M3.5 11l3-3 2.4 2.4 2-2 3.6 3.6"/></svg>',
     codeblock: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="2.8" width="11" height="10.4" rx="1.5"/><path d="M6.2 6.2L4.6 8l1.6 1.8M9.8 6.2L11.4 8l-1.6 1.8"/></svg>',
+    mermaid: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><rect x="5.5" y="1.8" width="5" height="3.4" rx=".8"/><rect x="1.8" y="10.8" width="5" height="3.4" rx=".8"/><rect x="9.2" y="10.8" width="5" height="3.4" rx=".8"/><path d="M8 5.2v2.6M8 7.8H4.3v3M8 7.8h3.7v3"/></svg>',
     table: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="3.5" width="11" height="9" rx="1"/><path d="M2.5 6.8h11M2.5 9.6h11M8 3.5v9"/></svg>',
     hr: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 8h11"/></svg>',
     play: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8l8 5.2-8 5.2z"/></svg>',
@@ -142,6 +145,23 @@
       clearTimeout(t);
       t = setTimeout(function () { fn.apply(self, args); }, ms);
     };
+  }
+
+  /* mermaid 全局只初始化一次；strict 模式转义标签，禁用点击交互 */
+  var mermaidInited = false;
+  var mermaidSeq = 0;
+  function initMermaid() {
+    if (mermaidInited || !window.mermaid) return;
+    mermaidInited = true;
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'default',
+      suppressErrorRendering: true,
+      /* 标签用原生 SVG text（htmlLabels 的 foreignObject 会被 DOMPurify 剥离） */
+      flowchart: { htmlLabels: false },
+      fontFamily: '-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif'
+    });
   }
 
   function mount(opts) {
@@ -305,6 +325,32 @@
       }
       state.heads = Array.prototype.slice.call(heads);
       buildToc();
+      renderMermaidBlocks();
+    }
+
+    /* ---- mermaid 图表 ---- */
+    var mermaidGen = 0;
+    function renderMermaidBlocks() {
+      if (!window.mermaid) return;
+      var codes = preview.querySelectorAll('pre > code.language-mermaid');
+      if (!codes.length) return;
+      initMermaid();
+      var gen = ++mermaidGen;
+      Array.prototype.forEach.call(codes, function (code, i) {
+        var pre = code.parentNode;
+        var text = code.textContent;
+        /* 先校验语法，失败则保留原代码块；gen 防止编辑时旧渲染结果覆盖新预览 */
+        window.mermaid.parse(text, { suppressErrors: true }).then(function (ok) {
+          if (!ok || gen !== mermaidGen || !pre.isConnected) return;
+          var id = 'mmd-' + gen + '-' + i + '-' + (++mermaidSeq);
+          return window.mermaid.render(id, text).then(function (res) {
+            if (gen !== mermaidGen || !pre.isConnected) return;
+            var box = el('div', 'mermaid-box');
+            box.innerHTML = window.DOMPurify.sanitize(res.svg, { USE_PROFILES: { html: true, svg: true, svgFilters: true } });
+            pre.parentNode.replaceChild(box, pre);
+          });
+        }).catch(function () { /* 解析/渲染失败时保留原代码块 */ });
+      });
     }
 
     function buildToc() {
@@ -556,6 +602,7 @@
     tbBtn(t('tbImage'), ICONS.image, function () { insertLinkOrImage(true); });
     tbBtn(t('tbInlineCode'), '&lt;/&gt;', function () { surround('`', '`', 'code'); }, 'font-size:10.5px;');
     tbBtn(t('tbCodeBlock'), ICONS.codeblock, function () { surround('```\n', '\n```', 'code'); });
+    tbBtn(t('tbMermaid'), ICONS.mermaid, function () { insertBlock(t('mermaidTemplate')); });
     tbBtn(t('tbTable'), ICONS.table, function () { insertBlock(t('tableTemplate')); });
     tbBtn(t('tbHr'), ICONS.hr, function () { insertBlock('\n---\n'); });
 

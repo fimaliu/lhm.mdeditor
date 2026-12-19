@@ -2,6 +2,8 @@
   "appName": { "message": "Markdown Reader & Editor" },
   "appDesc": { "message": "Open .md files directly in Chrome for reading (sidebar TOC + rendered view), with in-browser editing, live preview sync, and saving back to the original file." },
   "popupOpen": { "message": "Open Markdown file…" },
+  "popupFileWarn": { "message": "\"Allow access to file URLs\" is disabled, so local .md files won't be rendered automatically. Click below and enable the switch on the extension's details page, then reopen the file." },
+  "popupGoSettings": { "message": "Enable it" },
   "popupTip1": { "message": "Enable \"Allow access to file URLs\" for this extension in <code>chrome://extensions</code>;" },
   "popupTip2": { "message": "Then open local <code>.md</code> files directly from the address bar to read them;" },
   "popupTip3": { "message": "Click \"Edit\" at the top right for live-preview editing; <code>Ctrl/⌘+S</code> saves back to the original file." },
@@ -45,6 +47,7 @@
   "tbImage": { "message": "Image" },
   "tbInlineCode": { "message": "Inline code" },
   "tbCodeBlock": { "message": "Code block" },
+  "tbMermaid": { "message": "Mermaid diagram" },
   "tbTable": { "message": "Table" },
   "tbHr": { "message": "Horizontal rule" },
   "phBold": { "message": "bold" },
@@ -52,6 +55,7 @@
   "phStrike": { "message": "strikethrough" },
   "phLinkText": { "message": "link text" },
   "tableTemplate": { "message": "\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[Start] --> B{Condition}\n  B -- Yes --> C[End]\n  B -- No --> A\n```\n" },
   "toastSaved": {
     "message": "Saved: $file$",
     "placeholders": { "file": { "content": "$1" } }

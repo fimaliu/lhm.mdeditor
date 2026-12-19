@@ -1,0 +1,79 @@
+{
+  "appName": { "message": "Markdown リーダー＆エディター" },
+  "appDesc": { "message": "Chrome で .md ファイルを直接開いて閲覧（サイドバー目次＋レンダリング表示）。ブラウザ内編集、ライブプレビュー同期、元ファイルへの保存に対応。" },
+  "popupOpen": { "message": "Markdown ファイルを開く…" },
+  "popupFileWarn": { "message": "「ファイルの URL へのアクセスを許可する」が無効なため、ローカルの .md ファイルは自動でレンダリングされません。下のボタンをクリックし、拡張機能の詳細ページでスイッチを有効にしてからファイルを開き直してください。" },
+  "popupGoSettings": { "message": "有効にする" },
+  "popupTip1": { "message": "<code>chrome://extensions</code> で本拡張機能の「ファイルの URL へのアクセスを許可する」を有効にします；" },
+  "popupTip2": { "message": "その後、アドレスバーからローカルの <code>.md</code> ファイルを直接開くと閲覧できます；" },
+  "popupTip3": { "message": "ページ右上の「編集」で編集モードに入り、ライブプレビュー。<code>Ctrl/⌘+S</code> で元ファイルに保存します。" },
+  "openFileTitle": { "message": "Markdown ファイルを開く" },
+  "tocToggleTitle": { "message": "目次の表示 / 非表示" },
+  "searchTocTitle": { "message": "目次を検索" },
+  "searchPlaceholder": { "message": "目次を検索…" },
+  "tocShowTitle": { "message": "目次を表示" },
+  "edit": { "message": "編集" },
+  "exitEdit": { "message": "編集を終了" },
+  "save": { "message": "保存" },
+  "saveTitle": { "message": "保存（Ctrl/⌘+S）" },
+  "play": { "message": "再生" },
+  "playTitle": { "message": "プレゼンテーションモード：目次を隠し、全画面で拡大表示" },
+  "stopPlay": { "message": "停止" },
+  "untitled": { "message": "無題.md" },
+  "emptyTitle": { "message": "Markdown ファイルを開く" },
+  "emptyDesc": { "message": "ボタンをクリックしてローカルの .md ファイルを選択するか、.md ファイルをこのページにドラッグ＆ドロップしてください。\n拡張機能をインストールし「ファイルの URL へのアクセスを許可する」を有効にすると、アドレスバーから .md ファイルを開いた場合もこのビューになります。" },
+  "emptyOpen": { "message": "Markdown ファイルを選択" },
+  "metaStats": {
+    "message": "$chars$ 文字 · $lines$ 行",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● 未保存" },
+  "savedAt": {
+    "message": "保存済み $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "見出し（クリックでレベルを循環切替）" },
+  "tbBold": { "message": "太字" },
+  "tbItalic": { "message": "斜体" },
+  "tbStrike": { "message": "取り消し線" },
+  "tbQuote": { "message": "引用" },
+  "tbUl": { "message": "箇条書きリスト" },
+  "tbOl": { "message": "番号付きリスト" },
+  "tbTask": { "message": "タスクリスト" },
+  "tbLink": { "message": "リンク" },
+  "tbImage": { "message": "画像" },
+  "tbInlineCode": { "message": "インラインコード" },
+  "tbCodeBlock": { "message": "コードブロック" },
+  "tbMermaid": { "message": "Mermaid 図" },
+  "tbTable": { "message": "表" },
+  "tbHr": { "message": "水平線" },
+  "phBold": { "message": "太字" },
+  "phItalic": { "message": "斜体" },
+  "phStrike": { "message": "取り消し線" },
+  "phLinkText": { "message": "リンクテキスト" },
+  "tableTemplate": { "message": "\n| 列1 | 列2 | 列3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[開始] --> B{条件}\n  B -- はい --> C[終了]\n  B -- いいえ --> A\n```\n" },
+  "toastSaved": {
+    "message": "保存しました：$file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "初回の保存時はシステムダイアログで元のファイルを選択して書き込みを許可してください。以降は直接保存されます" },
+  "toastSaveFailed": {
+    "message": "保存に失敗しました：$err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "元の場所に書き戻せないため、コピーをダウンロードしました" },
+  "toastNoPicker": { "message": "この環境ではファイル選択 API がサポートされていません" },
+  "toastOpenFailed": {
+    "message": "開けませんでした：$err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "開きました：$file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "Markdown ファイル" }
+}

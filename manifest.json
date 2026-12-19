@@ -1,9 +1,15 @@
 {
   "manifest_version": 3,
   "name": "__MSG_appName__",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "__MSG_appDesc__",
-  "default_locale": "zh_CN",
+  "default_locale": "en",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -22,19 +28,15 @@
     {
       "matches": [
         "file:///*.md",
-        "file:///*.md?*",
         "file:///*.markdown",
-        "file:///*.markdown?*",
         "file:///*.mdown",
-        "file:///*.mdown?*",
         "http://*/*.md",
-        "http://*/*.md?*",
-        "https://*/*.md",
-        "https://*/*.md?*"
+        "https://*/*.md"
       ],
       "js": [
         "lib/marked.min.js",
         "lib/purify.min.js",
+        "lib/mermaid.min.js",
         "viewer-core.js",
         "content.js"
       ],

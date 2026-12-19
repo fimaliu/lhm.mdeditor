@@ -1,0 +1,79 @@
+{
+  "appName": { "message": "Markdown 閱讀與編輯器" },
+  "appDesc": { "message": "在 Chrome 中直接開啟 .md 檔案閱讀（側邊目錄 + 渲染檢視），並支援線上編輯、即時預覽同步、儲存回原檔案。" },
+  "popupOpen": { "message": "開啟 Markdown 檔案…" },
+  "popupFileWarn": { "message": "未開啟「允許存取檔案網址」，開啟本機 .md 檔案不會自動渲染。請點擊下方按鈕，在擴充功能詳情頁開啟該開關後重新開啟檔案。" },
+  "popupGoSettings": { "message": "去開啟" },
+  "popupTip1": { "message": "在 <code>chrome://extensions</code> 開啟本擴充功能的「允許存取檔案網址」；" },
+  "popupTip2": { "message": "之後在網址列直接開啟本機 <code>.md</code> 檔案即可閱讀；" },
+  "popupTip3": { "message": "頁面右上「編輯」進入編輯模式，即時預覽，<code>Ctrl/⌘+S</code> 儲存回原檔案。" },
+  "openFileTitle": { "message": "開啟 Markdown 檔案" },
+  "tocToggleTitle": { "message": "顯示 / 隱藏目錄" },
+  "searchTocTitle": { "message": "搜尋目錄" },
+  "searchPlaceholder": { "message": "搜尋目錄…" },
+  "tocShowTitle": { "message": "顯示目錄" },
+  "edit": { "message": "編輯" },
+  "exitEdit": { "message": "退出編輯" },
+  "save": { "message": "儲存" },
+  "saveTitle": { "message": "儲存（Ctrl/⌘+S）" },
+  "play": { "message": "播放" },
+  "playTitle": { "message": "簡報模式：隱藏目錄、全螢幕放大顯示" },
+  "stopPlay": { "message": "停止播放" },
+  "untitled": { "message": "未命名.md" },
+  "emptyTitle": { "message": "開啟 Markdown 檔案" },
+  "emptyDesc": { "message": "點擊按鈕選擇本機 .md 檔案，或直接把 .md 檔案拖曳到本頁面。\n安裝擴充功能並開啟「允許存取檔案網址」後，在網址列開啟 .md 檔案也會直接進入本檢視。" },
+  "emptyOpen": { "message": "選擇 Markdown 檔案" },
+  "metaStats": {
+    "message": "$chars$ 字元 · $lines$ 行",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● 未儲存" },
+  "savedAt": {
+    "message": "已儲存 $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "標題（點擊循環切換層級）" },
+  "tbBold": { "message": "粗體" },
+  "tbItalic": { "message": "斜體" },
+  "tbStrike": { "message": "刪除線" },
+  "tbQuote": { "message": "引用" },
+  "tbUl": { "message": "無序清單" },
+  "tbOl": { "message": "有序清單" },
+  "tbTask": { "message": "任務清單" },
+  "tbLink": { "message": "連結" },
+  "tbImage": { "message": "圖片" },
+  "tbInlineCode": { "message": "行內程式碼" },
+  "tbCodeBlock": { "message": "程式碼區塊" },
+  "tbMermaid": { "message": "Mermaid 圖表" },
+  "tbTable": { "message": "表格" },
+  "tbHr": { "message": "分隔線" },
+  "phBold": { "message": "粗體" },
+  "phItalic": { "message": "斜體" },
+  "phStrike": { "message": "刪除線" },
+  "phLinkText": { "message": "連結文字" },
+  "tableTemplate": { "message": "\n| 欄1 | 欄2 | 欄3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[開始] --> B{條件}\n  B -- 是 --> C[結束]\n  B -- 否 --> A\n```\n" },
+  "toastSaved": {
+    "message": "已儲存：$file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "首次儲存請在系統對話框中選取原檔案以授權寫入，之後將直接儲存" },
+  "toastSaveFailed": {
+    "message": "儲存失敗：$err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "無法寫回原位置，已下載副本到下載目錄" },
+  "toastNoPicker": { "message": "目前環境不支援檔案選擇 API" },
+  "toastOpenFailed": {
+    "message": "開啟失敗：$err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "已開啟：$file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "Markdown 檔案" }
+}

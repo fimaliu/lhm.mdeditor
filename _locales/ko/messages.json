@@ -1,0 +1,79 @@
+{
+  "appName": { "message": "Markdown 리더 & 편집기" },
+  "appDesc": { "message": "Chrome에서 .md 파일을 바로 열어 읽기(사이드바 목차 + 렌더링 보기). 브라우저 내 편집, 실시간 미리보기 동기화, 원본 파일 저장을 지원합니다." },
+  "popupOpen": { "message": "Markdown 파일 열기…" },
+  "popupFileWarn": { "message": "\"파일 URL에 대한 액세스 허용\"이 꺼져 있어 로컬 .md 파일이 자동으로 렌더링되지 않습니다. 아래 버튼을 클릭해 확장 프로그램 세부정보 페이지에서 스위치를 켠 후 파일을 다시 여세요." },
+  "popupGoSettings": { "message": "켜기" },
+  "popupTip1": { "message": "<code>chrome://extensions</code>에서 이 확장 프로그램의 \"파일 URL에 대한 액세스 허용\"을 켜세요;" },
+  "popupTip2": { "message": "그런 다음 주소창에서 로컬 <code>.md</code> 파일을 바로 열어 읽을 수 있습니다;" },
+  "popupTip3": { "message": "페이지 오른쪽 위의 \"편집\"으로 편집 모드에 진입하여 실시간 미리보기를 사용하고, <code>Ctrl/⌘+S</code>로 원본 파일에 저장하세요." },
+  "openFileTitle": { "message": "Markdown 파일 열기" },
+  "tocToggleTitle": { "message": "목차 표시 / 숨기기" },
+  "searchTocTitle": { "message": "목차 검색" },
+  "searchPlaceholder": { "message": "목차 검색…" },
+  "tocShowTitle": { "message": "목차 표시" },
+  "edit": { "message": "편집" },
+  "exitEdit": { "message": "편집 종료" },
+  "save": { "message": "저장" },
+  "saveTitle": { "message": "저장(Ctrl/⌘+S)" },
+  "play": { "message": "재생" },
+  "playTitle": { "message": "프레젠테이션 모드: 목차를 숨기고 전체 화면으로 확대 표시" },
+  "stopPlay": { "message": "정지" },
+  "untitled": { "message": "제목없음.md" },
+  "emptyTitle": { "message": "Markdown 파일 열기" },
+  "emptyDesc": { "message": "버튼을 클릭해 로컬 .md 파일을 선택하거나, .md 파일을 이 페이지로 드래그 앤 드롭하세요.\n확장 프로그램을 설치하고 \"파일 URL에 대한 액세스 허용\"을 켜면 주소창에서 .md 파일을 열어도 이 보기로 진입합니다." },
+  "emptyOpen": { "message": "Markdown 파일 선택" },
+  "metaStats": {
+    "message": "$chars$자 · $lines$줄",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● 저장 안 됨" },
+  "savedAt": {
+    "message": "저장됨 $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "제목(클릭하면 레벨 순환 전환)" },
+  "tbBold": { "message": "굵게" },
+  "tbItalic": { "message": "기울임꼴" },
+  "tbStrike": { "message": "취소선" },
+  "tbQuote": { "message": "인용" },
+  "tbUl": { "message": "글머리 기호 목록" },
+  "tbOl": { "message": "번호 매기기 목록" },
+  "tbTask": { "message": "작업 목록" },
+  "tbLink": { "message": "링크" },
+  "tbImage": { "message": "이미지" },
+  "tbInlineCode": { "message": "인라인 코드" },
+  "tbCodeBlock": { "message": "코드 블록" },
+  "tbMermaid": { "message": "Mermaid 다이어그램" },
+  "tbTable": { "message": "표" },
+  "tbHr": { "message": "가로줄" },
+  "phBold": { "message": "굵게" },
+  "phItalic": { "message": "기울임꼴" },
+  "phStrike": { "message": "취소선" },
+  "phLinkText": { "message": "링크 텍스트" },
+  "tableTemplate": { "message": "\n| 열1 | 열2 | 열3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[시작] --> B{조건}\n  B -- 예 --> C[끝]\n  B -- 아니오 --> A\n```\n" },
+  "toastSaved": {
+    "message": "저장됨: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "첫 저장 시 시스템 대화상자에서 원본 파일을 선택해 쓰기 권한을 허용하세요. 이후에는 바로 저장됩니다" },
+  "toastSaveFailed": {
+    "message": "저장 실패: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "원본 위치에 저장할 수 없어 사본을 다운로드했습니다" },
+  "toastNoPicker": { "message": "현재 환경에서는 파일 선택 API가 지원되지 않습니다" },
+  "toastOpenFailed": {
+    "message": "열기 실패: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "열림: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "Markdown 파일" }
+}

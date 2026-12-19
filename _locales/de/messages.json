@@ -1,0 +1,79 @@
+{
+  "appName": { "message": "Markdown-Reader & -Editor" },
+  "appDesc": { "message": ".md-Dateien direkt in Chrome lesen (Seitenleisten-Inhaltsverzeichnis + gerenderte Ansicht), mit Bearbeitung im Browser, Live-Vorschau und Speichern in die Originaldatei." },
+  "popupOpen": { "message": "Markdown-Datei öffnen…" },
+  "popupFileWarn": { "message": "„Zugriff auf Datei-URLs zulassen“ ist deaktiviert, daher werden lokale .md-Dateien nicht automatisch gerendert. Klicken Sie unten, aktivieren Sie den Schalter auf der Detailseite der Erweiterung und öffnen Sie die Datei erneut." },
+  "popupGoSettings": { "message": "Aktivieren" },
+  "popupTip1": { "message": "Aktivieren Sie „Zugriff auf Datei-URLs zulassen“ für diese Erweiterung unter <code>chrome://extensions</code>;" },
+  "popupTip2": { "message": "Öffnen Sie danach lokale <code>.md</code>-Dateien direkt über die Adressleiste, um sie zu lesen;" },
+  "popupTip3": { "message": "Klicken Sie oben rechts auf „Bearbeiten“ für die Bearbeitung mit Live-Vorschau; <code>Strg/⌘+S</code> speichert in die Originaldatei." },
+  "openFileTitle": { "message": "Markdown-Datei öffnen" },
+  "tocToggleTitle": { "message": "Inhaltsverzeichnis ein-/ausblenden" },
+  "searchTocTitle": { "message": "Inhaltsverzeichnis durchsuchen" },
+  "searchPlaceholder": { "message": "Inhaltsverzeichnis durchsuchen…" },
+  "tocShowTitle": { "message": "Inhaltsverzeichnis anzeigen" },
+  "edit": { "message": "Bearbeiten" },
+  "exitEdit": { "message": "Bearbeitung beenden" },
+  "save": { "message": "Speichern" },
+  "saveTitle": { "message": "Speichern (Strg/⌘+S)" },
+  "play": { "message": "Abspielen" },
+  "playTitle": { "message": "Präsentationsmodus: Inhaltsverzeichnis ausblenden und vergrößert im Vollbild anzeigen" },
+  "stopPlay": { "message": "Stopp" },
+  "untitled": { "message": "unbenannt.md" },
+  "emptyTitle": { "message": "Markdown-Datei öffnen" },
+  "emptyDesc": { "message": "Klicken Sie auf die Schaltfläche, um eine lokale .md-Datei auszuwählen, oder ziehen Sie eine .md-Datei per Drag & Drop auf diese Seite.\nMit installierter Erweiterung und aktiviertem „Zugriff auf Datei-URLs zulassen“ führt auch das Öffnen einer .md-Datei über die Adressleiste zu dieser Ansicht." },
+  "emptyOpen": { "message": "Markdown-Datei auswählen" },
+  "metaStats": {
+    "message": "$chars$ Zeichen · $lines$ Zeilen",
+    "placeholders": {
+      "chars": { "content": "$1" },
+      "lines": { "content": "$2" }
+    }
+  },
+  "unsaved": { "message": "● Nicht gespeichert" },
+  "savedAt": {
+    "message": "Gespeichert um $time$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "tbHeading": { "message": "Überschrift (Klicken wechselt die Ebene)" },
+  "tbBold": { "message": "Fett" },
+  "tbItalic": { "message": "Kursiv" },
+  "tbStrike": { "message": "Durchgestrichen" },
+  "tbQuote": { "message": "Zitat" },
+  "tbUl": { "message": "Aufzählungsliste" },
+  "tbOl": { "message": "Nummerierte Liste" },
+  "tbTask": { "message": "Aufgabenliste" },
+  "tbLink": { "message": "Link" },
+  "tbImage": { "message": "Bild" },
+  "tbInlineCode": { "message": "Inline-Code" },
+  "tbCodeBlock": { "message": "Codeblock" },
+  "tbMermaid": { "message": "Mermaid-Diagramm" },
+  "tbTable": { "message": "Tabelle" },
+  "tbHr": { "message": "Trennlinie" },
+  "phBold": { "message": "fett" },
+  "phItalic": { "message": "kursiv" },
+  "phStrike": { "message": "durchgestrichen" },
+  "phLinkText": { "message": "Linktext" },
+  "tableTemplate": { "message": "\n| Spalte 1 | Spalte 2 | Spalte 3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[Start] --> B{Bedingung}\n  B -- Ja --> C[Ende]\n  B -- Nein --> A\n```\n" },
+  "toastSaved": {
+    "message": "Gespeichert: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "toastFirstSave": { "message": "Wählen Sie beim ersten Speichern die Originaldatei im Systemdialog aus, um Schreibzugriff zu erlauben; danach wird direkt gespeichert" },
+  "toastSaveFailed": {
+    "message": "Speichern fehlgeschlagen: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastDownloaded": { "message": "Zurückschreiben an den Originalspeicherort nicht möglich; eine Kopie wurde heruntergeladen" },
+  "toastNoPicker": { "message": "Die Dateiauswahl-API wird in dieser Umgebung nicht unterstützt" },
+  "toastOpenFailed": {
+    "message": "Öffnen fehlgeschlagen: $err$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+  "toastOpened": {
+    "message": "Geöffnet: $file$",
+    "placeholders": { "file": { "content": "$1" } }
+  },
+  "fileTypeDesc": { "message": "Markdown-Dateien" }
+}

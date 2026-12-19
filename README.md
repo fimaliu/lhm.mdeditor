@@ -4,7 +4,7 @@
 
 中文 | [English](./README.en.md)
 
-**[下载最新版 v1.3.0（zip）](./release/lhm-mdeditor-v1.3.0.zip)** — 解压后按下方「安装」步骤加载即可使用。
+**[下载最新版 v1.4.0（zip）](./dist/lhm-mdeditor-v1.4.0.zip)** — 解压后按下方「安装」步骤加载即可使用。
 
 markdown 文件在 chrome 中查看编辑的效果界面：
 
@@ -15,19 +15,21 @@ markdown 文件在 chrome 中查看编辑的效果界面：
 - **直接阅读**：在地址栏打开本地或在线的 `.md` / `.markdown` / `.mdown` 文件，自动将 Chrome 的纯文本展示替换为渲染视图
 - **侧边目录**：根据标题自动生成，支持折叠 / 展开、关键词搜索、滚动时自动高亮当前章节
 - **在线编辑**：分屏编辑器 + 实时预览（120ms 防抖），编辑区与预览区按比例同步滚动
-- **Markdown 工具栏**：标题层级循环、加粗 / 斜体 / 删除线、引用、无序 / 有序 / 任务列表、链接、图片、行内代码、代码块、表格、分隔线
+- **Markdown 工具栏**：标题层级循环、加粗 / 斜体 / 删除线、引用、无序 / 有序 / 任务列表、链接、图片、行内代码、代码块、Mermaid 图表、表格、分隔线
+- **Mermaid 图表**：` ```mermaid ` 代码块自动渲染为流程图 / 时序图等（本地内置 mermaid，编辑时实时重绘，语法错误时保留原代码块）
 - **保存回原文件**：基于 File System Access API，`Ctrl/⌘+S` 直接写回原文件；不支持时自动降级为下载副本
 - **演示模式**：全屏放大正文、隐藏目录与工具栏，附红色激光笔光标，适合投屏讲解
 - **拖拽打开**：将 `.md` 文件直接拖入页面即可打开
 - **安全渲染**：marked（GFM）解析后经 DOMPurify 消毒；UI 挂载在 Shadow DOM 中，不污染宿主页面样式
-- **中英双语**：界面自动跟随浏览器语言（中文 / English），文案集中在 `_locales/` 维护
+- **多语言界面**：支持简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、ไทย 共 8 种语言，自动跟随浏览器语言，文案集中在 `_locales/` 维护
+- **权限引导**：安装后自动打开扩展详情页引导开启「允许访问文件网址」；弹窗检测到未开启时显示提示并可一键跳转设置
 - **纯本地运行**：无构建步骤、无网络请求、不收集任何数据
 
 ## 安装
 
 ### 方式一：下载发行包（推荐）
 
-1. 下载 [lhm-mdeditor-v1.3.0.zip](./release/lhm-mdeditor-v1.3.0.zip)（位于 `release/` 目录），解压到任意文件夹；
+1. 下载 [lhm-mdeditor-v1.4.0.zip](./dist/lhm-mdeditor-v1.4.0.zip)（位于 `dist/` 目录），解压到任意文件夹；
 2. 打开 `chrome://extensions`，开启右上角「开发者模式」；
 3. 点击「加载已解压的扩展程序」，选择刚才解压出的文件夹；
 4. 在扩展卡片上点击「详细信息」，开启「允许访问文件网址」（阅读本地文件必需）。
@@ -75,20 +77,21 @@ markdown 文件在 chrome 中查看编辑的效果界面：
 
 ```
 .
-├── _locales/
-│   ├── en/messages.json      # 英文文案
-│   └── zh_CN/messages.json   # 中文文案
-├── manifest.json      # MV3 配置：popup 与 content script 注入规则
+├── _locales/          # 界面文案（en / zh_CN / zh_TW / ja / ko / de / fr / th）
+├── manifest.json      # MV3 配置：popup、background 与 content script 注入规则
+├── background.js      # Service Worker：安装后引导开启「允许访问文件网址」
 ├── content.js         # 拦截纯文本展示的 .md 页面，挂载阅读/编辑视图
 ├── viewer-core.js     # 核心 UI（MDViewer.mount），content script 与独立页面共用
 ├── viewer.html        # 独立查看器页面（由 popup 打开）
 ├── viewer.js          # 独立查看器入口
 ├── popup.html         # 扩展图标弹窗
-├── popup.js           # 弹窗逻辑：打开独立查看器
+├── popup.js           # 弹窗逻辑：打开独立查看器、检测文件访问权限
+├── icons/             # 扩展图标（16 / 48 / 128）
 ├── lib/
 │   ├── marked.min.js  # Markdown 解析器（GFM）
-│   └── purify.min.js  # DOMPurify HTML 消毒
-└── release/           # 发行包（lhm-mdeditor-v<版本号>.zip）
+│   ├── purify.min.js  # DOMPurify HTML 消毒
+│   └── mermaid.min.js # Mermaid 图表渲染
+└── dist/              # 发行包（lhm-mdeditor-v<版本号>.zip）
 ```
 
 ## 工作原理
@@ -106,12 +109,16 @@ markdown 文件在 chrome 中查看编辑的效果界面：
 
 ## 开发
 
-无构建步骤、无需安装依赖（marked 与 DOMPurify 已内置于 `lib/`）。修改代码后在 `chrome://extensions` 点击本扩展的「重新加载」即可生效。
+无构建步骤、无需安装依赖（marked、DOMPurify 与 mermaid 已内置于 `lib/`）。修改代码后在 `chrome://extensions` 点击本扩展的「重新加载」即可生效。
 
-界面文案通过 `chrome.i18n` 从 `_locales/` 读取，默认语言为 `zh_CN`；新增语言只需添加对应的 `_locales/<locale>/messages.json` 目录。
+界面文案通过 `chrome.i18n` 从 `_locales/` 读取，默认语言为 `en`；新增语言只需添加对应的 `_locales/<locale>/messages.json` 目录。
 
-打包发行：更新 `manifest.json` 中的 `version` 后，将扩展文件压缩为带版本号的 zip 放入 `release/`：
+打包发行：更新 `manifest.json` 中的 `version` 后，将扩展文件压缩为带版本号的 zip 放入 `dist/`（zip 根目录须直接包含 `manifest.json`）：
 
 ```bash
-zip -r release/lhm-mdeditor-v1.3.0.zip manifest.json content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales -x "*.DS_Store"
+zip -r dist/lhm-mdeditor-v1.4.0.zip manifest.json background.js content.js viewer-core.js viewer.html viewer.js popup.html popup.js lib _locales icons/icon16.png icons/icon48.png icons/icon128.png -x "*.DS_Store"
 ```
+
+Windows（PowerShell）下可先将上述文件复制到临时目录，再执行 `Compress-Archive -Path <临时目录>\* -DestinationPath dist\lhm-mdeditor-v1.4.0.zip`。
+
+发布到 Chrome 应用商店：将该 zip 直接上传至 [Chrome Web Store 开发者控制台](https://chrome.google.com/webstore/devconsole)（无需解压），首次发布需填写商店信息、隐私声明（本扩展不收集任何数据）并上传截图。

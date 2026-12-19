@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
@@ -17,15 +17,24 @@
   .tips { margin-top: 12px; color: #6a737d; font-size: 12px; line-height: 1.8; }
   .tips p { margin: 0 0 6px; }
   code { background: #f4f5f7; border-radius: 4px; padding: 0 4px; font-size: 11.5px; }
+  .warn { display: none; margin-top: 12px; padding: 10px 12px; border: 1px solid #f0d9a8; border-radius: 6px; background: #fff8e6; color: #7a5b13; font-size: 12px; line-height: 1.7; }
+  .warn.show { display: block; }
+  .warn button { width: auto; margin-top: 8px; padding: 5px 12px; background: #d97706; font-size: 12px; }
+  .warn button:hover { background: #b45309; }
 </style>
 </head>
 <body>
-<h1 data-i18n="appName">Markdown 阅读与编辑器</h1>
-<button id="open" data-i18n="popupOpen">打开 Markdown 文件…</button>
+<h1 data-i18n="appName">Markdown Reader & Editor</h1>
+<button id="open" data-i18n="popupOpen">Open Markdown file…</button>
+<div id="fileWarn" class="warn">
+  <span data-i18n="popupFileWarn">"Allow access to file URLs" is disabled, so local .md files won't be rendered automatically.</span>
+  <br>
+  <button id="goSettings" data-i18n="popupGoSettings">Enable it</button>
+</div>
 <div class="tips">
-  <p data-i18n-html="popupTip1">在 <code>chrome://extensions</code> 打开本扩展的「允许访问文件网址」；</p>
-  <p data-i18n-html="popupTip2">之后在地址栏直接打开本地 <code>.md</code> 文件即可阅读；</p>
-  <p data-i18n-html="popupTip3">页面右上「编辑」进入编辑模式，实时预览，<code>Ctrl/⌘+S</code> 保存回原文件。</p>
+  <p data-i18n-html="popupTip1">Enable "Allow access to file URLs" for this extension in <code>chrome://extensions</code>;</p>
+  <p data-i18n-html="popupTip2">Then open local <code>.md</code> files directly from the address bar to read them;</p>
+  <p data-i18n-html="popupTip3">Click "Edit" at the top right for live-preview editing; <code>Ctrl/⌘+S</code> saves back to the original file.</p>
 </div>
 <script src="popup.js"></script>
 </body>

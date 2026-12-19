@@ -2,6 +2,8 @@
   "appName": { "message": "Markdown 阅读与编辑器" },
   "appDesc": { "message": "在 Chrome 中直接打开 .md 文件阅读（侧边目录 + 渲染视图），并支持在线编辑、实时预览同步、保存回原文件。" },
   "popupOpen": { "message": "打开 Markdown 文件…" },
+  "popupFileWarn": { "message": "未开启「允许访问文件网址」，打开本地 .md 文件不会自动渲染。请点击下方按钮，在扩展详情页开启该开关后重新打开文件。" },
+  "popupGoSettings": { "message": "去开启" },
   "popupTip1": { "message": "在 <code>chrome://extensions</code> 打开本扩展的「允许访问文件网址」；" },
   "popupTip2": { "message": "之后在地址栏直接打开本地 <code>.md</code> 文件即可阅读；" },
   "popupTip3": { "message": "页面右上「编辑」进入编辑模式，实时预览，<code>Ctrl/⌘+S</code> 保存回原文件。" },
@@ -45,6 +47,7 @@
   "tbImage": { "message": "图片" },
   "tbInlineCode": { "message": "行内代码" },
   "tbCodeBlock": { "message": "代码块" },
+  "tbMermaid": { "message": "Mermaid 图表" },
   "tbTable": { "message": "表格" },
   "tbHr": { "message": "分隔线" },
   "phBold": { "message": "加粗" },
@@ -52,6 +55,7 @@
   "phStrike": { "message": "删除线" },
   "phLinkText": { "message": "链接文字" },
   "tableTemplate": { "message": "\n| 列1 | 列2 | 列3 |\n| --- | --- | --- |\n|  |  |  |\n" },
+  "mermaidTemplate": { "message": "\n```mermaid\ngraph TD\n  A[开始] --> B{条件}\n  B -- 是 --> C[结束]\n  B -- 否 --> A\n```\n" },
   "toastSaved": {
     "message": "已保存：$file$",
     "placeholders": { "file": { "content": "$1" } }
